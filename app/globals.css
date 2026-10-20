@@ -4432,6 +4432,8 @@ section[id]{scroll-margin-top:110px}
 .checkout-page__field{display:flex;flex-direction:column;gap:6px}
 .checkout-page__field label{font-size:12px;color:var(--muted);font-weight:700}
 .checkout-page__field input,.checkout-page__field textarea{border:1px solid var(--line);background:var(--paper);padding:12px 14px;font-size:14px;font-family:inherit;color:var(--ink)}
+/* iOS zooms into any field below 16px and in-app browsers (Messenger) often stay zoomed, cutting off the page. */
+@media(max-width:900px){.checkout-page__field input,.checkout-page__field textarea{font-size:16px}}
 .checkout-page__row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .checkout-page__error{color:#c0392b;font-size:12px;margin:0}
 .checkout-page__recap{background:var(--paper);padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px}
