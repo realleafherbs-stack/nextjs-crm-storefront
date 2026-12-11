@@ -1,5 +1,6 @@
 "use client";
 
+import OptimizedImg from "../components/OptimizedImg";
 import { useState } from "react";
 import Link from "next/link";
 import type { StoreProduct } from "../../lib/products-data";
@@ -122,7 +123,7 @@ export default function CompareClient({ products }: { products: StoreProduct[] }
               <article key={model.code} className={isSelected ? "is-selected" : undefined}>
                 <div className="compare-card__visual">
                   {model.badge && <span className="compare-card__badge">{model.badge}</span>}
-                  <img src={model.image} loading="lazy" decoding="async" alt={`HTC ${model.shortLabel}`} />
+                  <OptimizedImg sizes="(max-width: 700px) 100vw, 33vw" src={model.image} loading="lazy" decoding="async" alt={`HTC ${model.shortLabel}`} />
                 </div>
                 <div className="compare-card__body">
                   <small>{model.small}</small>
