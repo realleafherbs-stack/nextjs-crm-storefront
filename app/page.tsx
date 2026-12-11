@@ -1,6 +1,6 @@
 import OptimizedImg from "./components/OptimizedImg";
+import PreloadImage from "./components/PreloadImage";
 import Link from "next/link";
-import { preload } from "react-dom";
 import type { Metadata } from "next";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -35,10 +35,9 @@ export default async function HomePage() {
   const storyImage = c(content, "homepage.story_image", "/assets/higgs/at-799-angle.jpg");
   const serviceImage = c(content, "homepage.service_image", "/service-barbershop.jpg");
 
-  preload(heroImage, { as: "image", fetchPriority: "high" });
-
   return (
     <>
+      <PreloadImage href={heroImage} />
       <UtilityBar />
       <Navbar />
       <main id="main">

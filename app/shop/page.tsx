@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { preload } from "react-dom";
 import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import UtilityBar from "../components/UtilityBar";
+import PreloadImage from "../components/PreloadImage";
 import ShopGrid from "./ShopGrid";
 import { getProducts, getCategories } from "../../lib/products";
 import { getContent, c } from "../../lib/content";
@@ -25,10 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ShopPage() {
   const [products, categories] = await Promise.all([getProducts(), getCategories()]);
 
-  preload("/service-barbershop.jpg", { as: "image", fetchPriority: "high" });
-
   return (
     <>
+      <PreloadImage href="/service-barbershop.jpg" />
       <UtilityBar />
       <Navbar />
       <main id="main">

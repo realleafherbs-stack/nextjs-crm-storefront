@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import OptimizedImg from "../../components/OptimizedImg";
 import UtilityBar from "../../components/UtilityBar";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
@@ -64,7 +65,7 @@ export default async function BlogArticlePage({ params }: BlogPageProps) {
               </div>
             </div>
             <figure className="blog-article__cover">
-              {post.featuredImage ? <img src={post.featuredImage} alt={post.title} /> : <span>HTC</span>}
+              {post.featuredImage ? <OptimizedImg src={post.featuredImage} alt={post.title} sizes="(max-width: 700px) 100vw, 1100px" /> : <span>HTC</span>}
             </figure>
           </div>
         </header>

@@ -1,3 +1,5 @@
+"use client";
+
 import { getImageProps } from "next/image";
 import type { ComponentPropsWithoutRef } from "react";
 
