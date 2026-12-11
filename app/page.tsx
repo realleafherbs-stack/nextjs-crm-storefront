@@ -1,3 +1,5 @@
+import OptimizedImg from "./components/OptimizedImg";
+import PreloadImage from "./components/PreloadImage";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "./components/Navbar";
@@ -35,6 +37,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <PreloadImage href={heroImage} />
       <UtilityBar />
       <Navbar />
       <main id="main">
@@ -84,7 +87,7 @@ export default async function HomePage() {
         <section className="global-band" id="about">
           <div className="shell global-band__grid">
             <div className="global-band__map">
-              <img src={mapImage} loading="lazy" decoding="async" alt="HTC מותג בינלאומי — מפת פעילות עולמית" />
+              <OptimizedImg sizes="(max-width: 700px) 100vw, 50vw" src={mapImage} loading="lazy" decoding="async" alt="HTC מותג בינלאומי — מפת פעילות עולמית" />
             </div>
             <div className="global-band__copy">
               <p className="kicker">מותג בינלאומי. עכשיו גם בישראל.</p>
@@ -99,7 +102,7 @@ export default async function HomePage() {
           <section className="brand-story section" id="one-pro">
             <div className="shell brand-story__grid">
               <div className="brand-story__image brand-story__product">
-                <img src={storyImage} loading="lazy" decoding="async" alt="HTC One Pro בזווית מוצר מקצועית" />
+                <OptimizedImg sizes="(max-width: 700px) 100vw, 50vw" src={storyImage} loading="lazy" decoding="async" alt="HTC One Pro בזווית מוצר מקצועית" />
                 <span>ONE PRO<br />PROFESSIONAL</span>
               </div>
               <div className="brand-story__copy">
@@ -145,7 +148,7 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="service__photo">
-              <img src={serviceImage} loading="lazy" decoding="async" alt="עמדת ברברשופ מקצועית עם מגוון מכונות HTC" />
+              <OptimizedImg sizes="(max-width: 700px) 100vw, 50vw" src={serviceImage} loading="lazy" decoding="async" alt="עמדת ברברשופ מקצועית עם מגוון מכונות HTC" />
             </div>
           </div>
         </section>

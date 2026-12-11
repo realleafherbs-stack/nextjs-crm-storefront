@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import OptimizedImg from "../components/OptimizedImg";
 import UtilityBar from "../components/UtilityBar";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -52,7 +53,7 @@ export default async function BlogPage() {
           <section className="blog-index__content shell" aria-label="מאמרים אחרונים">
             <article className="blog-featured">
               <Link className="blog-featured__media" href={`/blog/${featured.slug}`} aria-label={`לקריאת ${featured.title}`}>
-                {featured.featuredImage ? <img src={featured.featuredImage} alt={featured.title} /> : <span>HTC</span>}
+                {featured.featuredImage ? <OptimizedImg src={featured.featuredImage} alt={featured.title} sizes="(max-width: 700px) 100vw, 50vw" /> : <span>HTC</span>}
               </Link>
               <div className="blog-featured__copy">
                 <p className="blog-meta"><span>01</span>{formatDate(featured.publishedAt)}</p>
@@ -67,7 +68,7 @@ export default async function BlogPage() {
                 {morePosts.map((post, index) => (
                   <article className="blog-card" key={post.id}>
                     <Link className="blog-card__media" href={`/blog/${post.slug}`} aria-label={`לקריאת ${post.title}`}>
-                      {post.featuredImage ? <img src={post.featuredImage} loading="lazy" decoding="async" alt={post.title} /> : <span>HTC</span>}
+                      {post.featuredImage ? <OptimizedImg src={post.featuredImage} loading="lazy" decoding="async" alt={post.title} sizes="(max-width: 700px) 100vw, 50vw" /> : <span>HTC</span>}
                     </Link>
                     <div className="blog-card__copy">
                       <p className="blog-meta"><span>{String(index + 2).padStart(2, "0")}</span>{formatDate(post.publishedAt)}</p>

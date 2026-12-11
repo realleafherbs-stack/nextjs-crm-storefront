@@ -1,5 +1,6 @@
 "use client";
 
+import OptimizedImg from "./OptimizedImg";
 import Link from "next/link";
 import { trackFunnelEvent } from "../../lib/tracking";
 import { useCart } from "../context/CartContext";
@@ -36,7 +37,7 @@ export default function ProductCard({ product, featured = false }: { product: St
         aria-label={`לצפייה ב־${product.name}`}
       >
         {product.badge && <span className="tag">{product.badge}</span>}
-        <img className="product-shot" src={product.image} loading="lazy" decoding="async" alt={product.name} />
+        <OptimizedImg sizes="(max-width: 700px) 100vw, 33vw" className="product-shot" src={product.image} loading="lazy" decoding="async" alt={product.name} />
         <span className="product-card__media-link-hint" aria-hidden="true">לצפייה בדגם <b>←</b></span>
       </Link>
       <div className="product-card__body">

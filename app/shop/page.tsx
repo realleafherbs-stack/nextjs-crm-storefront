@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import UtilityBar from "../components/UtilityBar";
+import PreloadImage from "../components/PreloadImage";
 import ShopGrid from "./ShopGrid";
 import { getProducts, getCategories } from "../../lib/products";
 import { getContent, c } from "../../lib/content";
@@ -26,6 +27,7 @@ export default async function ShopPage() {
 
   return (
     <>
+      <PreloadImage href="/service-barbershop.jpg" />
       <UtilityBar />
       <Navbar />
       <main id="main">

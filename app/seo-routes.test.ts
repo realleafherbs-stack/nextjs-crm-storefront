@@ -1,4 +1,6 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+
+vi.mock("next/font/google", () => ({ Heebo: () => ({ variable: "" }) }));
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 

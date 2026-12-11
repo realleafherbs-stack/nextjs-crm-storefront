@@ -1,5 +1,6 @@
 "use client";
 
+import OptimizedImg from "../../components/OptimizedImg";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { sendGTMEvent } from "@next/third-parties/google";
@@ -92,12 +93,12 @@ export default function ProductDetail({
                 aria-label={`הצגת תמונה ${index + 1} של ${product.name}`}
                 onClick={() => setActiveImage(index)}
               >
-                <img src={src} loading="lazy" decoding="async" alt={`תמונה ${index + 1} של ${product.name}`} />
+                <OptimizedImg sizes="84px" src={src} loading="lazy" decoding="async" alt={`תמונה ${index + 1} של ${product.name}`} />
               </button>
             ))}
           </div>
           <div className="gallery-main">
-            <img id="mainProductImage" src={gallery[activeImage]} alt={`${product.name} — ${content.subtitle}`} />
+            <OptimizedImg sizes="(max-width: 700px) 100vw, 50vw" id="mainProductImage" loading="eager" fetchPriority="high" src={gallery[activeImage]} alt={`${product.name} — ${content.subtitle}`} />
           </div>
         </div>
 
@@ -193,7 +194,7 @@ export default function ProductDetail({
 
       <section className="product-story shell" data-model={product.handle.toUpperCase()}>
         <div className="product-story__image">
-          <img src={gallery[2] ?? gallery[1] ?? gallery[0]} alt={`${product.name} בסביבת מספרה מקצועית`} />
+          <OptimizedImg sizes="(max-width: 700px) 100vw, 50vw" src={gallery[2] ?? gallery[1] ?? gallery[0]} loading="lazy" decoding="async" alt={`${product.name} בסביבת מספרה מקצועית`} />
         </div>
         <div>
           <p className="kicker kicker--dark">{product.name.toUpperCase()}</p>
@@ -216,15 +217,15 @@ export default function ProductDetail({
           </div>
           <div className="shell product-editorial__grid">
             <figure>
-              <img src="/assets/optimized/at799-detail-screen.jpg" loading="lazy" decoding="async" alt="מסך LCD וחוגת הכיוון של HTC One Pro" />
+              <OptimizedImg sizes="(max-width: 700px) 100vw, 50vw" src="/assets/optimized/at799-detail-screen.jpg" loading="lazy" decoding="async" alt="מסך LCD וחוגת הכיוון של HTC One Pro" />
               <figcaption><b>שליטה מדויקת</b><span>חוגת כיוון ומסך LCD ברור בזמן העבודה.</span></figcaption>
             </figure>
             <figure>
-              <img src="/assets/barbershop/at-799-action.jpg" alt="תקריב להב HTC One Pro" />
+              <OptimizedImg sizes="(max-width: 700px) 100vw, 50vw" src="/assets/barbershop/at-799-action.jpg" loading="lazy" decoding="async" alt="תקריב להב HTC One Pro" />
               <figcaption><b>להב מקצועי</b><span>מבנה רחב לחיתוך נקי, רציף ואחיד.</span></figcaption>
             </figure>
             <figure>
-              <img src="/assets/optimized/at799-finishes.jpg" loading="lazy" decoding="async" alt="שתי גרסאות גימור של HTC One Pro" />
+              <OptimizedImg sizes="(max-width: 700px) 100vw, 50vw" src="/assets/optimized/at799-finishes.jpg" loading="lazy" decoding="async" alt="שתי גרסאות גימור של HTC One Pro" />
               <figcaption><b>גימור מתכתי</b><span>נוכחות מקצועית ואחיזה מאוזנת ביד.</span></figcaption>
             </figure>
           </div>
@@ -259,7 +260,7 @@ export default function ProductDetail({
           <div className="related-grid">
             {related.map((item) => (
               <Link key={item.id} href={`/shop/${item.handle}`}>
-                <img src={item.image} loading="lazy" decoding="async" alt={item.name} />
+                <OptimizedImg sizes="(max-width: 700px) 100vw, 33vw" src={item.image} loading="lazy" decoding="async" alt={item.name} />
                 <b>{item.name}</b>
                 <span>לצפייה בדגם ←</span>
               </Link>

@@ -8,6 +8,10 @@ import { getProducts, getProductByHandle } from "../../../lib/products";
 import { productContent, genericProductContent } from "../../../lib/product-content";
 import { buildProductMetadata, buildProductStructuredData } from "../../../lib/seo-metadata";
 
+export async function generateStaticParams() {
+  return (await getProducts()).map(({ handle }) => ({ handle }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle: rawHandle } = await params;
   const handle = decodeURIComponent(rawHandle);

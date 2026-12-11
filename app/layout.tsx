@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
+import { Heebo } from "next/font/google";
 import Script from "next/script";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { getBodyClassScript } from "../lib/bodyClass";
 import "./globals.css";
 import { CartProvider } from "./context/CartContext";
 import CampaignCapture from "./components/CampaignCapture";
@@ -58,6 +58,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+export const revalidate = 60;
+
+const heebo = Heebo({ subsets: ["hebrew", "latin"], weight: ["300", "400", "500", "600", "700", "800", "900"], display: "swap", variable: "--font-heebo", preload: false });
+
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 export const viewport: Viewport = {
@@ -67,19 +71,11 @@ export const viewport: Viewport = {
   themeColor: "#11110f",
 };
 
-// Kept in sync with middleware.ts's bodyClass assignments. Defense-in-depth
-// only — middleware already strips any client-supplied header — but this
-// guarantees className can never carry anything except one of these exact,
-// known-safe strings.
-const ALLOWED_BODY_CLASSES = new Set(["compare-page compare-page--refined", "shop-page", "product-template"]);
-
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const requestedClass = (await headers()).get("x-body-class") ?? "";
-  const bodyClass = ALLOWED_BODY_CLASSES.has(requestedClass) ? requestedClass : "";
   const siteStructuredData = buildSiteStructuredData(getCanonicalSiteUrl());
 
   return (
-    <html lang="he" dir="rtl">
+    <html lang="he" dir="rtl" className={heebo.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -103,8 +99,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           });
         `}
       </Script>
-      {gtmId && <GoogleTagManager gtmId={gtmId} />}
-      <body className={bodyClass || undefined}>
+      {gtmId && <Script id="_next-gtm-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});` }} />}
+      <body suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: getBodyClassScript() }} />
         {gtmId && (
           <noscript>
             <iframe
